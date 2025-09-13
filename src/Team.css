@@ -1,23 +1,27 @@
-.Team{
-    width:100%;
-    display: flex;
-    flex-direction: column;
-    
-    flex-wrap: wrap;
-    justify-content: space-around;
-    overflow-x: hidden;
-    background-color: rgb(255, 255, 255);
+.Team {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  overflow-x: hidden;
+  background-color: #0f0f0f; /* dark background like Projects */
+  padding-bottom: 60px;
 }
-.advisors, .cores, .heads, .members{
-    margin-top: 40px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    gap:50px;
+
+.advisors, .cores, .heads, .members {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 50px;
 }
-.Team> h2{
-   color: #00b859;
-   margin:60px auto;
-   font-size: clamp(30px,4vw,50px);
-   text-decoration: underline;
+
+.Team > h2 {
+  color: #00b055; /* same green as headings */
+  margin: 60px auto;
+  font-size: clamp(30px, 4vw, 50px);
+  text-decoration: underline;
+  text-underline-offset: 10px; /* cleaner underline spacing */
+  font-weight: 700;
 }

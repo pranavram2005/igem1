@@ -1,109 +1,101 @@
-
-.Member{
-    /* opacity: 0; */
-    /* max-width: 90%; */
+.Member {
     width: 500px;
     height: fit-content;
     margin-bottom: 100px;
     border-radius: 20px;
-    /* background:conic-gradient(from var(--angle),transparent 50%, rgba(0, 128, 0, 0.707)); */
- 
     justify-content: center;
     align-items: center;
     display: flex;
     perspective: 1000px;
     position: relative;
-    /* border: 2px solid black; */
-   
-     
-   /* animation-timeline: view(); */
 }
 
-.Member .content{
+/* Inner content box */
+.Member .content {
     display: flex;
     width: 98%;
     height: 98%;
-    padding:20px;
+    padding: 20px;
     border-radius: 20px;
-    background-color: white;
+    background-color: #0f0f0f;  /* dark background instead of white */
     transition: transform 0.35s ease;
+    color: #fff; /* default text white */
 }
-.Member::after{
+
+/* Gradient border effects */
+.Member::after {
     border-radius: inherit;
-    content:"";
+    content: "";
     opacity: 0;
-    inset:-1px;
-    position:absolute;
-    background:conic-gradient(from var(--angle),green, rgba(0, 128, 0, 0.27));
-   
+    inset: -1px;
+    position: absolute;
+    background: conic-gradient(from var(--angle), #00b055, rgba(0, 176, 85, 0.27));
     z-index: -1;
-  
 }
-.Member::before{
-     border-radius: inherit;
-    content:"";
-    
-    inset:-1px;
-    position:absolute;
-    background:conic-gradient(from 10deg,transparent, #00b859);
-   
-    /* z-index: -1; */
-  
+.Member::before {
+    border-radius: inherit;
+    content: "";
+    inset: -1px;
+    position: absolute;
+    background: conic-gradient(from 10deg, transparent, #00b055);
 }
-.Member .pic{
-    height:200px;
-    width:200px;
+
+/* Profile picture */
+.Member .pic {
+    height: 200px;
+    width: 200px;
     border-radius: 50%;
     position: relative;
     z-index: 2;
+    border: 4px solid #00b055; /* green border */
 }
-.Member .mem-info{
+
+/* Member info */
+.Member .mem-info {
     display: flex;
     flex-direction: column;
     margin-left: 5%;
     margin-top: 5%;
     text-align: center;
-    background:transparent;
+    background: transparent;
     position: relative;
     z-index: 2;
-    color:#00b859;
+    color: #fff; /* text white */
 }
-.Member .name{
+.Member .name {
     margin: 10px 0px;
     font-size: 28px;
     font-weight: 600;
-
+    color: #00b055; /* highlight name in green */
 }
-.mem-info .pos{
+.mem-info .pos {
     font-size: 25px;
-
-}
-.Member:hover::after{
-     animation: spin 0.3s linear 1;
-     opacity: 1;
+    color: #ccc; /* softer gray for position */
 }
 
+/* Hover animation */
+.Member:hover::after {
+    animation: spin 0.3s linear 1;
+    opacity: 1;
+}
 
+/* Spin animation */
 @property --angle {
     syntax: "<angle>";
     initial-value: 20deg;
     inherits: false;
 }
-
 @keyframes spin {
-    from{
-        --angle: 20deg;
-    }
-   
-    to{
-        --angle: 360deg;
-    }
+    from { --angle: 20deg; }
+    to { --angle: 360deg; }
 }
-@media(max-width:600px){
-    .Member{
+
+/* Responsive */
+@media (max-width: 600px) {
+    .Member {
         width: 95vw;
         font-size: 22px;
-        height:250px;
-        margin:0;
+        height: 250px;
+        margin: 0;
     }
 }
